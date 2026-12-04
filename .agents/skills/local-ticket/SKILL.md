@@ -1,6 +1,6 @@
 ---
 name: local-ticket
-description: Coordinate pre-qualified Jira or pasted tickets across existing local repositories, with owner-approved plans, local commits, independent review, acceptance testing, and handoff. Use for ticket implementation in the orchestrator project.
+description: Coordinate pre-qualified Jira or pasted tickets across existing local repositories, with owner-approved plans, uncommitted changes, independent review, acceptance testing, and handoff. Use for ticket implementation in the orchestrator project.
 ---
 
 # Orchestrate a ticket
@@ -154,11 +154,12 @@ Preserve unrelated work, including changes inside files being edited. Bring
 material scope or contract changes back to the owner for approval; routine
 implementation choices and fixes within scope do not require renewed approval.
 Wait for implementation and relevant checks before review.
-After each coherent implementation step and its required checks pass, the
-coordinator follows [local checkpoint commits](references/local-commits.md).
-Read that reference before staging; specialists return changes and evidence,
-never commits. Preserve the immutable starting base and refresh branch/HEAD
-evidence after each commit. A checkpoint does not satisfy review or acceptance.
+Leave implementation steps uncommitted for the owner’s review. Neither the
+coordinator nor specialists may stage, unstage, or commit changes; preserve the
+owner’s existing index. Plan approval does not authorize staging or commits.
+Record changed files, content fingerprints, and exact check evidence in the run
+notes. Preserve the immutable starting base. Progress notes do not satisfy review
+or acceptance.
 
 ## 5. White-box review
 
@@ -168,9 +169,9 @@ decisions. Independent code review is always required; its R-A/R-S screening mus
 confirm exemptions or trigger distinct domain reviewers before stage completion.
 Record its per-domain results, fixes, retained evidence, and blockers in `review.md`.
 Route approved fixes to the implementer before acceptance testing.
-Commit checked fixes through the same local-commit procedure, then obtain the
-affected independent re-reviews. Review the full ticket range, not only its last
-commit. Blocking findings prevent acceptance-stage completion and final readiness.
+Leave checked fixes uncommitted, then obtain the affected independent re-reviews.
+Review the complete ticket diff, including staged/unstaged changes and relevant
+untracked files. Blocking findings prevent acceptance-stage completion and final readiness.
 
 ## 6. Black-box testing
 
@@ -190,7 +191,7 @@ before crediting results.
 Run observable acceptance checks against available local services. Record each
 criterion as pass, fail, or blocked with evidence. A unit-test run or mocked
 dependency does not prove the corresponding real integration. Fix failures
-within scope, use follow-up commits for checked fixes, obtain affected
+within scope, leave checked fixes uncommitted, obtain affected
 independent review, and
 rerun acceptance checks against the resulting code.
 For environment blockers, follow the local environment recovery procedure above;
@@ -202,10 +203,11 @@ Wait for all delegated work. Inspect final working-tree state and distinguish
 ticket changes from the baseline. Summarize changes by repository, review
 findings and resolutions, exact tests run, per-criterion outcomes, blocked
 checks, and open questions. Include each repository's immutable starting base,
-final HEAD, checkpoint list/purposes, and remaining staged/unstaged/untracked
-changes. Supply the full-ticket diff commands from checkout-preflight, with
-actual SHAs. Leave local commits and remaining changes for owner iteration;
-never push or treat commits as owner acceptance. A blocked required check or
+current HEAD, exact reviewed/tested content fingerprints, and all
+staged/unstaged/untracked changes, distinguishing the owner’s existing index.
+Supply the full-ticket diff commands from checkout-preflight, with actual SHAs.
+Leave implementation and fixes uncommitted for the owner to review, stage, and
+commit. Never push or treat completed checks as owner acceptance. A blocked required check or
 unresolved blocking finding means blocked handoff, not a completed ticket.
 
 ## Resume and iterate

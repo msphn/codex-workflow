@@ -85,9 +85,6 @@ def read_state(repo, base, paths, remote_base):
         "status": records(git(repo, "status", "--porcelain=v1", "-z",
                               "--untracked-files=all", "--ignore-submodules=none")),
         "index": records(git(repo, "ls-files", "--stage", "-z")),
-        "commits": git(repo, "rev-list", "--reverse", base + ".." + head).decode().splitlines(),
-        "committed_paths": records(git(repo, "diff", "--no-ext-diff", "--no-textconv",
-                                       "--name-only", "-z", base, head, "--")),
         "files": {name: file_evidence(repo, name) for name in paths},
     }
 

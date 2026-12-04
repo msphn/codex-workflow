@@ -20,9 +20,9 @@ authorize fixes, broader refactoring, or external actions.
   criteria, and baseline. Inspect the full in-scope diff and relevant untracked
   files, then trace affected callers and consumers. Separate introduced issues
   from existing problems that materially affect the work.
-- For ticket work, include every checkpoint since the immutable starting base,
-  plus staged/unstaged edits and untracked files. Never substitute the last commit
-  for the complete ticket diff. Identify owner and upstream changes separately.
+- For ticket work, inspect the complete diff from the immutable starting base
+  through the current working tree, including staged/unstaged edits and untracked
+  files. Identify owner and upstream changes separately.
 - Record the exact reviewed state: branch/HEAD and content fingerprints or an
   equivalent snapshot of relevant files/contracts. HEAD alone misses local edits.
   Return state mismatches to the coordinator; do not switch shared checkouts.

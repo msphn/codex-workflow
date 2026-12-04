@@ -12,7 +12,7 @@
 
 ## Purpose & Boundaries
 
-This project coordinates pre-qualified Jira tickets across existing application repositories for the owner's review. After explicit plan approval, the coordinator may stage and create local checkpoint commits on the verified ticket feature branch, following `.agents/skills/local-ticket/references/local-commits.md`. Specialists never stage or commit. A commit records progress, not review or acceptance. Never push, create pull requests, or deploy. Leave orchestrator setup changes uncommitted unless separately authorized. Read Jira through the available integration, or use a pasted ticket; change Jira only when explicitly requested. Production access and external mutations require explicit direction. Work in existing application checkouts; do not clone, create shadow copies, or create worktrees.
+This project coordinates pre-qualified Jira tickets across existing application repositories for the owner's review. After explicit plan approval, implement ticket work on the verified ticket feature branch and leave it uncommitted for the owner’s review. Neither the coordinator nor specialists may stage, unstage, or commit changes. Preserve the owner’s existing index; staging and commits belong to the owner. Plan approval does not authorize either action. Never push, create pull requests, or deploy. Leave orchestrator setup changes uncommitted as well. Read Jira through the available integration, or use a pasted ticket; change Jira only when explicitly requested. Production access and external mutations require explicit direction. Work in existing application checkouts; do not clone, create shadow copies, or create worktrees.
 
 ## Project Structure & Configuration
 
@@ -41,6 +41,8 @@ Strict resume checks are intentional: if the remote base advances beyond ticket 
 ## Engineering Standards
 
 For tasks involving application code, read `standards/software-design.md` during assessment. For tasks involving PHP backend code, also read `standards/backend-php.md`. For tasks involving Angular components, templates, services, routing, forms, styles, tests, or build configuration, also read `standards/frontend-angular.md`; confirm Angular from the affected package's dependencies and configuration, not its repository name. Mixed-stack tasks load each applicable standard for its own scope. Resolve these paths from the orchestrator root. Determine applicability from affected files, manifests, and repository instructions, not only from ticket wording; reassess when affected technologies change. Load each technology-specific standard only for its stated scope. When adding a standard, define its applicability and loading rule here.
+
+For tasks involving maintained shell scripts or substantial shell bodies embedded in CI configuration, also read `standards/shell-scripts.md`.
 
 Supply applicable standards by absolute path to assessors, planners, implementers, and reviewers; require reads before their stage. Record the selected standards and material conflicts in the assessment. Report unreadable required standards; do not claim they were applied.
 
@@ -98,3 +100,7 @@ attempts across representative tickets before reducing these defaults further.
 Use Codex's agent activity view. Every ticket must have `runs/<ticket-id>/status.md` and the supporting records defined by the local-ticket run template, including blocked tickets. Keep status current at stage changes and handoff. These records are mandatory but do not enforce authorization, isolation, or a durable state machine.
 
 When assisting a live rollout, keep a checkpoint at the top of the ticket's `status.md`. Record the environment and current runbook step, the last confirmed action and its evidence, and the single next action with its actor and any prerequisite. Update it when an operation starts, completes, fails, or changes the next action. Distinguish owner-reported results from direct observations. On resume, verify any uncertain state that the next action depends on before giving rollout instructions.
+
+## Explicit access boundary — 2026-12-01
+
+Work only with local workspace files and local Docker. Do not access external systems or services, through AWS CLI or any other tool, connector, browser, API, or network command. This includes read-only checks, authentication, remote Git fetches and external downloads. Ask Misha for missing information instead. Local development permission is not permission for external access.

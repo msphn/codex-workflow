@@ -5,7 +5,7 @@ Requires Python 3.9+ and Git. No third-party packages or provider credentials.
 ## Read-only evidence helper
 
 After successful checkout preflight, freeze writers and capture the concrete
-files/contracts behind the handoff. Use the immutable starting SHA, not HEAD~1:
+files/contracts behind the handoff. Use the immutable starting SHA:
 
 ```sh
 python3 scripts/workflow_evidence.py snapshot --repo /absolute/application \
@@ -21,8 +21,8 @@ or modifies files. The caller owns saving it. `check` returns 0 for unchanged,
 targets are represented. Directories/submodules and symlinked parent paths are
 rejected; enumerate concrete files and capture submodule checkouts separately.
 
-Evidence includes all commits and committed paths from the starting base to HEAD,
-whole-checkout status/index, and hashes of explicitly selected files only. A
+Evidence includes the starting base, current HEAD, whole-checkout status/index,
+and hashes of explicitly selected files only. A
 change elsewhere can alter status without a content hash; an already-dirty file
 outside the supplied scope can change without detection. Include all files and
 contracts relevant to the result, and use the full diff for review. This is not
@@ -34,7 +34,7 @@ The remote-base fields describe a local ref, not proof of a successful recent
 fetch. Record fetch time/result separately. False ancestry, mismatched branch,
 owner changes and changed evidence go back to the coordinator under preflight.
 An unchanged snapshot does not prove approval, passing tests, a current runtime,
-or completed reviews. No helper output authorizes a commit.
+or completed reviews.
 
 ## Deterministic tests
 
@@ -44,9 +44,9 @@ python3 -m unittest discover -s tests/workflow -p 'test_*.py' -v
 
 Tests create disposable Git repositories with synthetic data under the system
 temporary directory, make local fixture commits, and remove the fixtures. They
-never use application repositories, networks or model APIs. They verify complete
-commit-range evidence, preservation/visibility of owner-staged work, snapshot
-invalidation, hook mutation detection, and remote-base ancestry reporting.
+never use application repositories, networks or model APIs. They verify
+preservation/visibility of owner-staged work, snapshot invalidation, and
+remote-base ancestry reporting.
 These are tests of evidence mechanics, not tests that an agent follows policy.
 
 ## Live agent behavior evaluations

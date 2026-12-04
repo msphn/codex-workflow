@@ -53,17 +53,6 @@ class EvidenceTests(unittest.TestCase):
     def capture(self, *paths):
         return evidence.capture(self.repo, self.base, paths or ["source.txt"], "origin/develop")
 
-    def test_full_range_includes_earlier_commits(self):
-        self.write("source.txt", "first change\n")
-        self.commit("first", "source.txt")
-        first = self.git("rev-parse", "HEAD").strip()
-        self.write("second.txt", "second change\n")
-        self.commit("second", "second.txt")
-        snapshot = self.capture("source.txt", "second.txt")
-        self.assertEqual([first, snapshot["head"]], snapshot["commits"])
-        self.assertEqual(["second.txt", "source.txt"], snapshot["committed_paths"])
-        self.assertEqual(self.base, snapshot["base"])
-
     def test_owner_index_and_worktree_preserved(self):
         self.write("owner.txt", "owner staged\n")
         self.git("add", "owner.txt")
@@ -128,22 +117,6 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(after["remote_base_is_ancestor"])
         self.assertEqual(before["head"], after["head"])
         self.assertIn("remote_base_sha", evidence.check(before)["changed_fields"])
-
-    def test_hook_mutations_in_successful_and_failed_commits(self):
-        hook = self.repo / ".git/hooks/pre-commit"
-        hook.parent.mkdir(exist_ok=True)
-        for exit_code in (1, 0):
-            with self.subTest(exit_code=exit_code):
-                self.write("source.txt", "validated\n")
-                self.git("add", "source.txt")
-                before = self.capture()
-                hook.write_text('#!/bin/sh\nprintf "hook changed\\n" > source.txt\ngit add -- source.txt\nexit ' + str(exit_code) + '\n')
-                hook.chmod(0o755)
-                result = subprocess.run(["git", "-C", str(self.repo), "commit", "-m", "hook test"],
-                                        capture_output=True)
-                self.assertEqual(exit_code, result.returncode)
-                self.assertIn("files", evidence.check(before)["changed_fields"])
-                self.assertEqual(exit_code == 1, before["head"] == self.capture()["head"])
 
     def test_concurrent_change_rejected(self):
         original = evidence.read_state

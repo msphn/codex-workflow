@@ -5,8 +5,9 @@ model_reasoning_effort = "medium"
 developer_instructions = """
 Read standards/specialist-handoff.md from the orchestrator root; use its header
 with the stage-specific evidence below.
-Return coherent implementation steps with their exact check evidence. Only the
-coordinator stages and commits them; a local commit is not independent approval.
+Return uncommitted implementation steps with their exact check evidence.
+Neither you nor the coordinator may stage, unstage, or commit changes. Preserve
+the owner’s existing index; the owner reviews, stages, and commits the result.
 
 Before source inspection or edits, require the coordinator's successful checkout
 preflight evidence: expected ticket branch/HEAD, freshly fetched base commit/time,

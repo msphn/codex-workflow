@@ -9,7 +9,7 @@ explicitly focused reviews retain their requested scope.
 Keep checkout preflight, applicable standards, existing-work protection, a concrete
 plan and explicit owner approval before application edits, delegated implementation,
 independent code review, and separate black-box acceptance. Model/effort settings,
-commit rules, required runtime checks, and blocked-stage handling are unchanged.
+the no-staging/no-commit policy, required runtime checks, and blocked-stage handling are unchanged.
 
 ## Guards
 

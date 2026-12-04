@@ -77,8 +77,9 @@ Create it from the verified checked-out base using
 collision requires an owner decision or another unused name. Record branch name,
 immutable starting base commit, HEAD, and pre-existing changes. Confirm the new
 branch HEAD equals the fetched base before handing off implementation. Never
-replace the starting base with a later checkpoint or fetched base. Local commits
-are coordinator-owned and follow [local-commits.md](local-commits.md); never push.
+replace the starting base with a later HEAD or fetched base. Leave ticket work
+uncommitted; neither the coordinator nor specialists may stage, unstage, or commit.
+Preserve the owner’s existing index; never push.
 
 ## Resume and stage handoffs
 

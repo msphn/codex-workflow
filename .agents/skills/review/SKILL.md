@@ -44,9 +44,8 @@ The coordinator owns the cross-domain result and all specialist assignments.
    current content snapshot. Read applicable repository guidance and standards.
    In ticket work, retain the checkout preflight and approved scope; a review
    request does not grant permission to change branches or application code.
-   For ticket work, include every commit since the immutable starting base and
+   For ticket work, inspect the complete diff from the immutable starting base and
    remaining local edits/untracked files, distinguished from owner baseline work.
-   The latest commit alone is not a full-ticket review.
 2. Assign each required domain a distinct reviewer who did not implement the change.
    Start initial reviews without inherited conversation history, using
    `fork_turns="none"` where supported. If unavailable, disclose inherited context

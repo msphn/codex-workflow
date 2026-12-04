@@ -26,8 +26,8 @@ Store lengthy raw output in artifacts and summarize results, errors, and paths.
 - Approval: pending, or owner's decision and approved scope
 - Specialist outcome headers from standards/specialist-handoff.md, with links
   to their owning records; completion of a stage is not ticket acceptance
-- Per-repository starting base, current HEAD, checkpoint count, and remaining
-  local changes; link commit/check evidence in plan.md
+- Per-repository starting base, current HEAD, and staged/unstaged/untracked
+  changes; link file snapshots and check evidence in plan.md
 - Checkout preflight: pass/blocked per repository, with evidence in assessment
 - Blockers and questions
 - Next action and owner
@@ -73,9 +73,9 @@ Store lengthy raw output in artifacts and summarize results, errors, and paths.
 - Ticket branch per repository, verified starting base commit, pre-implementation
   fetch/check evidence, and any owner decision about carrying existing edits
 - Immutable starting base SHA kept separately from later fetched bases and HEADs
-- Checkpoint ledger per repository: before/after SHA, purpose, selected changes,
-  exact checks/results, hook outcomes, authorized inclusion of owner changes,
-  and remaining edits. No cross-repository atomicity implied
+- Implementation evidence per repository: changed files, content fingerprints,
+  exact checks/results, and outstanding edits; distinguish ticket work from
+  pre-existing owner changes and preserve the owner’s index
 - Agreed API/event/schema contracts and dependency order
 - Relevant ownership, transaction, message, and recovery decisions
 - Implementation and acceptance test plan mapped to criteria
@@ -98,8 +98,8 @@ Store lengthy raw output in artifacts and summarize results, errors, and paths.
   results, and why any retained earlier domain results remain applicable
 - Fix attempts per finding; after two unresolved attempts, fresh diagnosis or
   escalation and the changed approach before another attempt
-- Full-ticket commit range and local edits inspected; exact reviewed HEAD and
-  relevant content fingerprints, including any hook-induced changes
+- Complete ticket diff from the starting base and relevant untracked files
+  inspected; exact reviewed HEAD and content fingerprints
 - Current versus stale results, missing/blocked domains, and unresolved findings;
   a skipped or blocked domain is not a completed review with no findings
 

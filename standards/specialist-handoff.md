@@ -27,7 +27,7 @@ follow-ups. Start from the reference and adapt it where the ticket or existing
 target behavior requires a difference. Report newly discovered material
 differences to the coordinator for the owner's decision before implementing them.
 
-Before checkpointing, the coordinator compares the changed files directly with
+Before handing implementation off for review, the coordinator compares the changed files directly with
 the pinned reference and resolves differences outside the approved scope.
 During review, the reviewer independently compares the resulting behavior with
 the reference, including what happens during apply or deployment when relevant.

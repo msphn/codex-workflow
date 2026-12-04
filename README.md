@@ -3,13 +3,13 @@
 ![Local ticket orchestrator](slop.png)
 
 A local Codex workflow and engineering knowledge base for coordinating work
-across existing repositories, from assessment to a locally committed owner handoff.
+across existing repositories, from assessment to an uncommitted handoff for owner review.
 
 ## Introduction
 
 This is not a "one shot, slop it" harness. It's a helper to make drafting of a local change as good as possible. Currently the primary tech stack is based on symfony and php, but other technologies might be added as I desire.
 
-So who is that for? Software engineers who want to have some structure, observability for their AI work in a best-effort environment. After you approve the plan, the coordinator can make local checkpoint commits on the ticket branch. It will not push or deploy. The entire setup is based on the expectation of the user being in charge and the actual engineer. This is not a vibe-coding setup.
+So who is that for? Software engineers who want to have some structure, observability for their AI work in a best-effort environment. After you approve the plan, the coordinator leaves implementation and fixes uncommitted on the ticket branch for you to review, stage, and commit. It will not push or deploy. The entire setup is based on the expectation of the user being in charge and the actual engineer. This is not a vibe-coding setup.
 
 Ideally you have a local folder with your applications, check this repository out next to it and configure the repositories.example.toml.
 
@@ -109,20 +109,20 @@ decision. Every ticket has a mandatory `status.md` and supporting run notes unde
 `runs/<ticket-id>/`, ignored by Git. Notes identify the orchestrator revision and
 any uncommitted instruction changes as well as the application snapshots.
 
-### Local commits and checkpoints
+### Uncommitted work and owner review
 
-The coordinator commits coherent implementation steps after their required
-checks pass, then obtains independent code review, triggered architecture/security
-reviews, and separate acceptance
-testing. Fixes use follow-up commits and affected re-review/retest. A commit is
-progress evidence, not acceptance. Owner-staged work blocks committing until
-resolved; owner changes are never included without explicit authorization.
-See [the commit procedure](.agents/skills/local-ticket/references/local-commits.md).
+Implementation and fixes stay uncommitted. Neither the coordinator nor specialists
+stage, unstage, or commit changes. Your existing index stays intact; plan approval
+covers implementation, not staging or commits.
 
-Each repository keeps its immutable starting base, checkpoint list, exact review
-and test snapshots, and remaining local changes. The handoff includes the whole
-ticket diff, not just the latest commit. No automatic amend, squash, rebase, push,
-PR creation, or deployment. You retain scope decisions and final acceptance.
+Required checks, independent code review, triggered architecture/security reviews,
+and separate acceptance testing still run. Fixes receive affected re-review and
+retesting. Each repository records its immutable starting base, current HEAD,
+exact file snapshots, and check evidence. The handoff includes the complete ticket
+diff and relevant untracked files so you can review everything yourself.
+
+Staging, commits, and final acceptance belong to you. No automatic amend, squash,
+rebase, push, PR creation, or deployment.
 
 Specialists use [one result contract](standards/specialist-handoff.md). After two
 unsuccessful fixes of the same review finding, the coordinator requires a fresh
@@ -240,9 +240,9 @@ into role files or this overview.
 
 ## Boundaries and validation
 
-Work stays in existing checkouts: no clones, shadow copies, or worktrees. Only
-the coordinator may stage/commit approved application work on the ticket branch.
-Orchestrator setup changes remain uncommitted unless separately authorized.
+Work stays in existing checkouts: no clones, shadow copies, or worktrees.
+Neither the coordinator nor specialists may stage, unstage, or commit changes.
+Application work and orchestrator setup changes remain uncommitted for owner review.
 Do not push, open PRs, or deploy. Jira reads are allowed for
 intake. Jira changes, production access, and external mutations require explicit
 direction. Shell network access and connector access are separate permissions.
