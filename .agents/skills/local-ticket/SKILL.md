@@ -106,6 +106,13 @@ criteria. It verifies documented tooling, service, and test-data readiness and
 reports recovery needs to the coordinator. Record technical evidence, applicable
 standards updates, decisions, and blocked checks in `plan.md`.
 
+**Requirement coverage:** Map each original requirement to its applicable cases,
+required downstream results, and planned verification in `plan.md`. Use the
+original ticket and recorded owner decisions as the source. Include conditional
+obligations and relevant exceptions. Determine the affected population from source
+evidence, not only from the objects selected for implementation. Keep the detail
+proportionate to the task.
+
 Use assessment evidence without routinely repeating discovery. The coordinator
 checks decisive evidence and gaps, then presents the plan. If planning uncovers a
 material product question, return it to the owner, record the answer in assessment,
@@ -173,6 +180,12 @@ Leave checked fixes uncommitted, then obtain the affected independent re-reviews
 Review the complete ticket diff, including staged/unstaged changes and relevant
 untracked files. Blocking findings prevent acceptance-stage completion and final readiness.
 
+The independent code reviewer checks requirement coverage against the original
+ticket and recorded owner decisions. Check for requirements omitted from both the
+plan and the tests, missing downstream effects, and checks that cover only a subset
+of the required cases. Trace table entries to actual implementation and verification
+evidence; a completed table alone does not establish coverage.
+
 ## 6. Black-box testing
 
 Start `black_box_tester` without inherited conversation history: use
@@ -209,6 +222,10 @@ Supply the full-ticket diff commands from checkout-preflight, with actual SHAs.
 Leave implementation and fixes uncommitted for the owner to review, stage, and
 commit. Never push or treat completed checks as owner acceptance. A blocked required check or
 unresolved blocking finding means blocked handoff, not a completed ticket.
+
+Report each requirement as verified, failed, or blocked, with links to review or
+acceptance evidence. An approved scope change must reference the owner's decision.
+Missing evidence for a required result prevents readiness.
 
 ## Resume and iterate
 

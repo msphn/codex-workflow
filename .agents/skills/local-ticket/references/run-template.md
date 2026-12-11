@@ -82,6 +82,12 @@ Store lengthy raw output in artifacts and summarize results, errors, and paths.
 - Explicit approval record and any later scope decisions
 - Planning outcome: ready for owner approval or blocked, with specific questions/checks
 
+### Requirement coverage
+
+| Requirement and source | Applicable cases and exceptions | Required results and affected consumers | Verification |
+| --- | --- | --- | --- |
+| <stable ID and source> | <scope and conditions> | <observable effects> | <check or acceptance criterion> |
+
 ## review.md
 
 - Domain status table: code | architecture | security, each with reviewer,
